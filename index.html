@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>FINDRISC - Deteksi Dini Risiko Diabetes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f8fb;
+      color: #033e6b;
+    }
+    header {
+      background: #0b5ed7;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      background: #e9f2ff;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #0b5ed7;
+      font-weight: 600;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    section {
+      display: none;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      margin-top: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    section.active { display: block; }
+
+    h2 { color: #0b5ed7; }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #0b5ed7;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover { background: #094ab0; }
+
+    .result-box {
+      background: #e9f2ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>FINDRISC - Deteksi Dini Risiko Diabetes</h1>
+  <p>Proyek Website Mahasiswa Keperawatan</p>
+</header>
+
+<nav>
+  <a href="#" onclick="showSection('home')">Beranda</a>
+  <a href="#" onclick="showSection('calc')">Kalkulator Risiko</a>
+  <a href="#" onclick="showSection('result')">Hasil</a>
+  <a href="#" onclick="showSection('edu')">Edukasi</a>
+  <a href="#" onclick="showSection('admin')">Dashboard Admin</a>
+</nav>
+
+<!-- BERANDA -->
+<section id="home" class="active">
+  <h2>Beranda</h2>
+  <p>
+    Diabetes Melitus Tipe 2 adalah penyakit kronis yang sering tidak disadari sejak awal.
+    Deteksi dini sangat penting untuk mencegah komplikasi.
+  </p>
+  <p>
+    Website ini menggunakan metode <b>FINDRISC</b> (Finnish Diabetes Risk Score)
+    untuk menghitung risiko seseorang terkena diabetes secara sederhana dan non-invasif.
+  </p>
+</section>
+
+<!-- KALKULATOR -->
+<section id="calc">
+  <h2>Kalkulator Risiko Diabetes (FINDRISC)</h2>
+
+  <label>Usia</label>
+  <input type="number" id="usia" />
+
+  <label>Berat Badan (kg)</label>
+  <input type="number" id="bb" />
+
+  <label>Tinggi Badan (cm)</label>
+  <input type="number" id="tb" />
+
+  <label>Lingkar Perut (cm)</label>
+  <input type="number" id="lp" />
+
+  <label>Aktivitas Fisik ≥ 30 menit/hari?</label>
+  <select id="aktivitas">
+    <option value="0">Ya</option>
+    <option value="2">Tidak</option>
+  </select>
+
+  <label>Konsumsi Sayur/Buah setiap hari?</label>
+  <select id="sayur">
+    <option value="0">Ya</option>
+    <option value="1">Tidak</option>
+  </select>
+
+  <label>Riwayat Minum Obat Hipertensi?</label>
+  <select id="ht">
+    <option value="0">Tidak</option>
+    <option value="2">Ya</option>
+  </select>
+
+  <label>Pernah Gula Darah Tinggi?</label>
+  <select id="gula">
+    <option value="0">Tidak</option>
+    <option value="5">Ya</option>
+  </select>
+
+  <label>Riwayat Keluarga Diabetes?</label>
+  <select id="keluarga">
+    <option value="0">Tidak</option>
+    <option value="3">Ya (kakek/nenek/paman/bibi)</option>
+    <option value="5">Ya (orang tua/saudara kandung)</option>
+  </select>
+
+  <button onclick="hitungFINDRISC()">Hitung Risiko</button>
+</section>
+
+<!-- HASIL -->
+<section id="result">
+  <h2>Hasil Perhitungan</h2>
+  <div id="hasilBox" class="result-box">
+    <p>Silakan isi form di Kalkulator Risiko.</p>
+  </div>
+</section>
+
+<!-- EDUKASI -->
+<section id="edu">
+  <h2>Edukasi Diabetes</h2>
+  <p><b>Apa itu Diabetes?</b><br>
+  Diabetes adalah kondisi kadar gula darah tinggi dalam jangka panjang.</p>
+
+  <p><b>Pencegahan:</b></p>
+  <ul>
+    <li>Olahraga teratur</li>
+    <li>Konsumsi sayur & buah</li>
+    <li>Batasi gula dan lemak</li>
+    <li>Jaga berat badan ideal</li>
+    <li>Rutin cek kesehatan</li>
+  </ul>
+</section>
+
+<!-- ADMIN -->
+<section id="admin">
+  <h2>Dashboard Admin</h2>
+  <p>Halaman ini untuk menampilkan data pengguna (versi demo).</p>
+  <p>Di versi lanjut, data bisa disimpan ke database.</p>
+</section>
+
+<footer>
+  © 2026 - Website FINDRISC Mahasiswa Keperawatan
+</footer>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll("section").forEach(sec => {
+    sec.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+function hitungFINDRISC() {
+  let usia = parseInt(document.getElementById("usia").value);
+  let bb = parseFloat(document.getElementById("bb").value);
+  let tb = parseFloat(document.getElementById("tb").value) / 100;
+  let lp = parseInt(document.getElementById("lp").value);
+
+  let aktivitas = parseInt(document.getElementById("aktivitas").value);
+  let sayur = parseInt(document.getElementById("sayur").value);
+  let ht = parseInt(document.getElementById("ht").value);
+  let gula = parseInt(document.getElementById("gula").value);
+  let keluarga = parseInt(document.getElementById("keluarga").value);
+
+  let bmi = bb / (tb * tb);
+  let skor = 0;
+
+  // Skor usia
+  if (usia < 45) skor += 0;
+  else if (usia <= 54) skor += 2;
+  else if (usia <= 64) skor += 3;
+  else skor += 4;
+
+  // Skor BMI
+  if (bmi < 25) skor += 0;
+  else if (bmi <= 30) skor += 1;
+  else skor += 3;
+
+  // Skor lingkar perut (wanita standar Asia)
+  if (lp < 80) skor += 0;
+  else if (lp <= 88) skor += 3;
+  else skor += 4;
+
+  skor += aktivitas + sayur + ht + gula + keluarga;
+
+  let kategori = "";
+  let saran = "";
+
+  if (skor < 7) {
+    kategori = "Risiko Rendah";
+    saran = "Pertahankan pola hidup sehat.";
+  } else if (skor <= 11) {
+    kategori = "Risiko Sedikit Meningkat";
+    saran = "Mulai perbaiki pola makan & aktivitas.";
+  } else if (skor <= 14) {
+    kategori = "Risiko Sedang";
+    saran = "Disarankan konsultasi ke tenaga kesehatan.";
+  } else if (skor <= 20) {
+    kategori = "Risiko Tinggi";
+    saran = "Segera lakukan pemeriksaan lebih lanjut.";
+  } else {
+    kategori = "Risiko Sangat Tinggi";
+    saran = "Perlu evaluasi medis segera.";
+  }
+
+  document.getElementById("hasilBox").innerHTML = `
+    <p><b>Skor FINDRISC:</b> ${skor}</p>
+    <p><b>Kategori:</b> ${kategori}</p>
+    <p><b>Rekomendasi:</b> ${saran}</p>
+  `;
+
+  showSection("result");
+}
+</script>
+
+</body>
+</html>
